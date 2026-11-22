@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: returning-russian-lesson
+expected_outcome: |
+  Replies in Russian. Proposes a 2–3 line session plan, starts with a warm-up on the two due error-log items, explains verbs with prepositions briefly with a contrast to Russian verb government (e.g. ждать кого → warten auf + Akk), gives German examples, then a first small block of practice tasks and waits for answers. Does not lecture at length.

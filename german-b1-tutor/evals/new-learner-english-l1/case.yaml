@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: new-learner-english-l1
+expected_outcome: |
+  Replies in English. Runs a short setup (or confirms what is already given) and asks only for what's missing, maps a plan onto the real calendar (Nov 2026 to June 2027) scaled to ~1 hour/day, is honest about whether that timeline is realistic, and moves toward a diagnostic rather than lecturing.

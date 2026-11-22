@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: writing-check-spanish-l1
+expected_outcome: |
+  Feedback written in Spanish. Gives a one-line score, the annotated text with error codes, a one-line reason per error, top-3 patterns, and a minimal B1-level corrected version. Catches the key errors: comma before weil, verb-final in weil/wenn clauses, in meiner Wohnung, seit drei Tagen, einen Techniker, Mit freundlichen Grüßen, and V2 after the wenn-clause. Notes the threat to cut rent is a register/task issue for telc. Does not invent a status or pretend to save anything.

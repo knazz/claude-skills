@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deutsch üben</title>
+<!--
+  German B1 Tutor — practice page template.
+  The tutor fills ONLY the JSON in <script id="exercise-data"> below; everything else stays as is.
+  Schema (see SKILL.md, "Interactive practice"):
+  {
+    "title": "...", "subtitle": "...", "lang": "ru",          // lang = learner's L1 (BCP-47), used for UI direction only
+    "ui": { "check": "...", "hint": "...", "copy": "...", ... }, // UI labels in the learner's L1 (optional, English fallback)
+    "sections": [ { "title": "...", "instructions": "...", "items": [ ITEM, ... ] } ]
+  }
+  ITEM types:
+    { "id": "w1", "type": "gap",       "prompt": "Ich fahre mit ___ U-Bahn.", "answers": [["der"]], "hint": "mit + Dat" }
+        one "___" per blank; answers = one array of accepted strings per blank
+    { "id": "w2", "type": "transform", "prompt": "Wir kommen nicht. Das Auto ist kaputt. (weil)", "answers": ["Wir kommen nicht, weil das Auto kaputt ist."] }
+        one free line; any accepted full answer counts (case, spaces and final punctuation are forgiven)
+    { "id": "w3", "type": "choice",    "prompt": "...", "options": ["a","b","c"], "answer": 1 }
+    { "id": "w4", "type": "open",      "prompt": "...", "model": "optional model answer shown on request" }
+        not auto-checked: collected for the tutor
+-->
+<script type="application/json" id="exercise-data">
+{
+  "title": "Verben mit Präpositionen",
+  "subtitle": "Woche 10 · Aufwärmen + Block 1",
+  "lang": "ru",
+  "ui": {
+    "check": "Проверить",
+    "hint": "Подсказка",
+    "showModel": "Показать образец",
+    "correct": "Верно",
+    "wrongShow": "Правильно:",
+    "copy": "Скопировать для репетитора",
+    "copied": "Скопировано — вставь в чат",
+    "copyFallback": "Не удалось скопировать автоматически. Выдели текст ниже и скопируй вручную:",
+    "score": "С первой попытки",
+    "openTag": "проверит репетитор",
+    "reset": "Начать заново",
+    "checkAll": "Проверить всё"
+  },
+  "sections": [
+    {
+      "title": "1. Aufwärmen",
+      "instructions": "Ergänze oder verbinde.",
+      "items": [
+        { "id": "A1", "type": "gap", "prompt": "Ich fahre jeden Tag mit ___ U-Bahn zur Arbeit.", "answers": [["der"]], "hint": "mit → Dativ, die U-Bahn (f)" },
+        { "id": "A2", "type": "gap", "prompt": "Der Azubi spricht oft mit ___ Chef.", "answers": [["seinem"]], "hint": "mit → Dativ, der Chef (m)" },
+        { "id": "A3", "type": "transform", "prompt": "Wir kommen heute nicht. Unser Auto ist kaputt. (weil)", "answers": ["Wir kommen heute nicht, weil unser Auto kaputt ist."], "hint": "weil → Verb ans Ende" },
+        { "id": "A4", "type": "transform", "prompt": "Ich weiß nicht. Hat die Apotheke am Sonntag geöffnet? (ob)", "answers": ["Ich weiß nicht, ob die Apotheke am Sonntag geöffnet hat."], "hint": "ob → Verb ans Ende" }
+      ]
+    },
+    {
+      "title": "2. Präposition + Artikel",
+      "instructions": "Ergänze.",
+      "items": [
+        { "id": "B1", "type": "gap", "prompt": "Meine Kollegin kümmert sich ___ ___ neuen Praktikanten.", "answers": [["um"], ["den"]], "hint": "sich kümmern um + Akk" },
+        { "id": "B2", "type": "gap", "prompt": "In der Pause haben wir lange ___ ___ Gehalt gesprochen.", "answers": [["über"], ["das"]], "hint": "sprechen über + Akk, das Gehalt" },
+        { "id": "B3", "type": "gap", "prompt": "Ihr bewerbt euch ___ ___ Stelle bei der Post.", "answers": [["um", "auf"], ["die"]], "hint": "sich bewerben um / auf + Akk" },
+        { "id": "B4", "type": "gap", "prompt": "Der Kunde beschwert sich ___ ___ späte Lieferung.", "answers": [["über"], ["die"]], "hint": "sich beschweren über + Akk" },
+        { "id": "B5", "type": "choice", "prompt": "Ich freue mich schon ___ den Urlaub im Juli.", "options": ["über", "auf", "für"], "answer": 1, "hint": "Urlaub ещё впереди" }
+      ]
+    },
+    {
+      "title": "3. Frag nach dem fett gedruckten Teil",
+      "instructions": "Предмет → wo(r)-, человек → предлог + wen/wem.",
+      "items": [
+        { "id": "C1", "type": "transform", "prompt": "Sie hat Angst **vor der Prüfung**.", "answers": ["Wovor hat sie Angst?"], "hint": "Sache → wo(r) + Präposition" },
+        { "id": "C2", "type": "transform", "prompt": "Er wartet **auf seine Frau**.", "answers": ["Auf wen wartet er?"], "hint": "Person → Präposition + wen" }
+      ]
+    },
+    {
+      "title": "4. Über dich",
+      "instructions": "2–3 Sätze. Benutze mindestens zwei Verben mit Präposition.",
+      "items": [
+        { "id": "D1", "type": "open", "prompt": "Worauf freust du dich in diesem Winter? Worüber ärgerst du dich manchmal bei der Arbeit?", "model": "Ich freue mich auf Weihnachten bei meinen Eltern. Bei der Arbeit ärgere ich mich manchmal über lange Meetings." }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --bg: #f7f6f2; --card: #ffffff; --ink: #1f2328; --muted: #6b6f76; --line: #e3e1da;
+    --accent: #2f5d8a; --ok: #1e7a46; --ok-bg: #e6f4ea; --bad: #b3261e; --bad-bg: #fbe9e7;
+    --radius: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#16181c; --card:#1f2228; --ink:#e8e6e1; --muted:#9aa0a8; --line:#30343b;
+            --accent:#7fb0e0; --ok:#6fcf97; --ok-bg:#183326; --bad:#f28b82; --bad-bg:#3a1d1b; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 18px 120px; }
+  header h1 { margin:0; font-size: 1.6rem; letter-spacing:-0.01em; }
+  header p { margin:4px 0 0; color:var(--muted); }
+  .progress { height:6px; background:var(--line); border-radius:99px; margin:18px 0 6px; overflow:hidden; }
+  .progress > div { height:100%; width:0; background:var(--accent); transition:width .3s; }
+  .progress-label { font-size:.85rem; color:var(--muted); }
+  section { margin-top: 28px; }
+  section h2 { font-size:1.1rem; margin:0 0 2px; }
+  section .instr { color:var(--muted); margin:0 0 12px; font-size:.95rem; }
+  .item { background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+          padding:14px 16px; margin-bottom:10px; transition:border-color .2s, background .2s; }
+  .item.ok { border-color:var(--ok); background:var(--ok-bg); }
+  .item.bad { border-color:var(--bad); background:var(--bad-bg); }
+  .item .row { display:flex; gap:10px; align-items:baseline; }
+  .num { font-weight:600; color:var(--muted); font-size:.85rem; min-width:2.2em; }
+  .prompt { flex:1; }
+  input[type=text], textarea {
+    font:inherit; color:inherit; background:transparent; border:none; border-bottom:2px solid var(--line);
+    padding:2px 4px; outline:none; }
+  input[type=text]:focus, textarea:focus { border-color:var(--accent); }
+  input.blank { width:6.5em; text-align:center; }
+  input.line { width:100%; margin-top:8px; }
+  textarea { width:100%; min-height:5.5em; margin-top:8px; border:1px solid var(--line); border-radius:8px; padding:8px; resize:vertical; }
+  .options { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .options button { font:inherit; padding:6px 14px; border-radius:99px; border:1px solid var(--line);
+                    background:var(--card); color:inherit; cursor:pointer; }
+  .options button.sel { border-color:var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .actions { display:flex; gap:12px; margin-top:10px; flex-wrap:wrap; align-items:center; }
+  .btn { font:inherit; font-size:.9rem; padding:6px 14px; border-radius:8px; cursor:pointer;
+         border:1px solid var(--accent); background:var(--accent); color:#fff; }
+  .btn.ghost { background:transparent; color:var(--accent); }
+  .btn:disabled { opacity:.5; cursor:default; }
+  .feedback { font-size:.95rem; margin-top:8px; }
+  .feedback .good { color:var(--ok); font-weight:600; }
+  .feedback .fix { color:var(--bad); }
+  .hint { color:var(--muted); font-size:.9rem; margin-top:6px; }
+  .tag { font-size:.75rem; color:var(--muted); border:1px solid var(--line); border-radius:99px; padding:1px 8px; margin-left:6px; }
+  .bar { position:fixed; left:0; right:0; bottom:0; background:var(--card); border-top:1px solid var(--line);
+         padding:12px 18px calc(12px + env(safe-area-inset-bottom)); }
+  .bar .inner { max-width:760px; margin:0 auto; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  .bar .score { margin-right:auto; font-weight:600; }
+  #fallback { display:none; margin-top:24px; }
+  #fallback textarea { min-height:12em; font-family: ui-monospace, Menlo, monospace; font-size:.85rem; }
+  strong { font-weight:650; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="title"></h1>
+    <p id="subtitle"></p>
+    <div class="progress"><div id="progress"></div></div>
+    <div class="progress-label" id="progress-label"></div>
+  </header>
+  <div id="sections"></div>
+  <div id="fallback"><p id="fallback-msg"></p><textarea id="fallback-text" readonly></textarea></div>
+</main>
+<div class="bar"><div class="inner">
+  <span class="score" id="score"></span>
+  <button class="btn ghost" id="reset"></button>
+  <button class="btn ghost" id="check-all"></button>
+  <button class="btn" id="copy"></button>
+</div></div>
+
+<script>
+(function () {
+  const DATA = JSON.parse(document.getElementById('exercise-data').textContent);
+  const UI = Object.assign({
+    check: 'Check', hint: 'Hint', showModel: 'Show model answer', correct: 'Correct',
+    wrongShow: 'Correct answer:', copy: 'Copy for tutor', copied: 'Copied — paste it into the chat',
+    copyFallback: 'Automatic copy failed. Select the text below and copy it:',
+    score: 'First try', openTag: 'tutor will check', reset: 'Start over', checkAll: 'Check all'
+  }, DATA.ui || {});
+  const KEY = 'gb1-practice:' + (DATA.title || '') + ':' + (DATA.subtitle || '');
+
+  // ---------- state (first attempts count for the score) ----------
+  let state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { state = {}; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+  const st = id => (state[id] = state[id] || { value: null, checked: false, ok: null, first: null });
+
+  // ---------- helpers ----------
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  const plain = s => String(s).replace(/\*\*(.+?)\*\*/g, '$1');
+  const norm = s => String(s || '')
+    .replace(/[‘’‚‛]/g, "'").replace(/[“”„«»]/g, '"')
+    .replace(/\s+/g, ' ').trim().replace(/[.!?…]+$/, '').trim()
+    .replace(/\s+([,;:])/g, '$1');
+  const sameSentence = (a, b) => {
+    a = norm(a); b = norm(b);
+    if (a === b) return true;
+    // forgive only the case of the first letter of a full sentence
+    return a.length && b.length && a.slice(1) === b.slice(1) && a[0].toLowerCase() === b[0].toLowerCase();
+  };
+  const closedItems = () => DATA.sections.flatMap(s => s.items).filter(i => i.type !== 'open');
+
+  // ---------- render ----------
+  document.title = DATA.title || document.title;
+  document.documentElement.lang = 'de';
+  document.getElementById('title').textContent = DATA.title || '';
+  document.getElementById('subtitle').textContent = DATA.subtitle || '';
+  document.getElementById('copy').textContent = UI.copy;
+  document.getElementById('reset').textContent = UI.reset;
+  document.getElementById('check-all').textContent = UI.checkAll;
+
+  const root = document.getElementById('sections');
+  DATA.sections.forEach(sec => {
+    const el = document.createElement('section');
+    el.innerHTML = `<h2>${esc(sec.title || '')}</h2>` + (sec.instructions ? `<p class="instr">${md(sec.instructions)}</p>` : '');
+    sec.items.forEach(item => el.appendChild(renderItem(item)));
+    root.appendChild(el);
+  });
+
+  function renderItem(item) {
+    const s = st(item.id);
+    const box = document.createElement('div');
+    box.className = 'item';
+    box.dataset.id = item.id;
+    let body = '';
+    if (item.type === 'gap') {
+      const parts = String(item.prompt).split('___');
+      body = parts.map((p, i) => md(p) + (i < parts.length - 1
+        ? `<input type="text" class="blank" data-blank="${i}" autocomplete="off" autocapitalize="off" spellcheck="false">` : '')).join('');
+    } else {
+      body = md(item.prompt);
+      if (item.type === 'open') body += `<span class="tag">${esc(UI.openTag)}</span>`;
+    }
+    let extra = '';
+    if (item.type === 'transform') extra = `<input type="text" class="line" autocomplete="off" spellcheck="false">`;
+    if (item.type === 'open') extra = `<textarea></textarea>`;
+    if (item.type === 'choice') extra = `<div class="options">${item.options.map((o, i) =>
+      `<button type="button" data-opt="${i}">${esc(o)}</button>`).join('')}</div>`;
+
+    box.innerHTML = `<div class="row"><span class="num">${esc(item.id)}</span><div class="prompt">${body}${extra}
+      <div class="actions">
+        ${item.type !== 'open' ? `<button type="button" class="btn act-check">${esc(UI.check)}</button>` : ''}
+        ${item.hint ? `<button type="button" class="btn ghost act-hint">${esc(UI.hint)}</button>` : ''}
+        ${item.type === 'open' && item.model ? `<button type="button" class="btn ghost act-model">${esc(UI.showModel)}</button>` : ''}
+      </div>
+      <div class="hint" hidden></div>
+      <div class="feedback"></div></div></div>`;
+
+    // restore values
+    if (s.value != null) setValue(box, item, s.value);
+    if (s.checked) showResult(box, item, s.ok);
+
+    box.addEventListener('input', () => { s.value = getValue(box, item); save(); });
+    box.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); check(box, item); }
+    });
+    box.querySelectorAll('[data-opt]').forEach(b => b.addEventListener('click', () => {
+      box.querySelectorAll('[data-opt]').forEach(x => x.classList.remove('sel'));
+      b.classList.add('sel'); s.value = Number(b.dataset.opt); save();
+    }));
+    const c = box.querySelector('.act-check'); if (c) c.addEventListener('click', () => check(box, item));
+    const h = box.querySelector('.act-hint'); if (h) h.addEventListener('click', () => {
+      const el = box.querySelector('.hint'); el.textContent = item.hint; el.hidden = false;
+    });
+    const m = box.querySelector('.act-model'); if (m) m.addEventListener('click', () => {
+      const el = box.querySelector('.hint'); el.innerHTML = md(item.model); el.hidden = false;
+    });
+    return box;
+  }
+
+  function getValue(box, item) {
+    if (item.type === 'gap') return [...box.querySelectorAll('input.blank')].map(i => i.value);
+    if (item.type === 'transform') return box.querySelector('input.line').value;
+    if (item.type === 'open') return box.querySelector('textarea').value;
+    if (item.type === 'choice') { const sel = box.querySelector('[data-opt].sel'); return sel ? Number(sel.dataset.opt) : null; }
+  }
+  function setValue(box, item, v) {
+    if (item.type === 'gap') box.querySelectorAll('input.blank').forEach((i, k) => i.value = (v || [])[k] || '');
+    if (item.type === 'transform') box.querySelector('input.line').value = v;
+    if (item.type === 'open') box.querySelector('textarea').value = v;
+    if (item.type === 'choice' && v != null) { const b = box.querySelector(`[data-opt="${v}"]`); if (b) b.classList.add('sel'); }
+  }
+  function isCorrect(item, v) {
+    if (item.type === 'gap') return item.answers.every((acc, k) => acc.some(a => norm(a) === norm((v || [])[k])));
+    if (item.type === 'transform') return item.answers.some(a => sameSentence(a, v));
+    if (item.type === 'choice') return v === item.answer;
+    return null;
+  }
+  function correctText(item) {
+    if (item.type === 'gap') { let i = 0; return plain(item.prompt).replace(/___/g, () => item.answers[i++][0]); }
+    if (item.type === 'transform') return item.answers[0];
+    if (item.type === 'choice') return item.options[item.answer];
+    return '';
+  }
+  function answerText(item, v) {
+    if (item.type === 'gap') { let i = 0; return plain(item.prompt).replace(/___/g, () => ((v || [])[i++] || '…')); }
+    if (item.type === 'choice') return v == null ? '—' : item.options[v];
+    return v || '—';
+  }
+  function check(box, item) {
+    const s = st(item.id);
+    const v = getValue(box, item);
+    if (v == null || (Array.isArray(v) ? v.every(x => !x.trim()) : !String(v).trim())) return;
+    s.value = v; s.ok = isCorrect(item, v); s.checked = true;
+    if (s.first === null) s.first = { ok: s.ok, value: v };
+    save(); showResult(box, item, s.ok); updateScore();
+  }
+  function showResult(box, item, ok) {
+    box.classList.toggle('ok', ok === true);
+    box.classList.toggle('bad', ok === false);
+    const fb = box.querySelector('.feedback');
+    fb.innerHTML = ok ? `<span class="good">✓ ${esc(UI.correct)}</span>`
+                      : `<span class="fix">${esc(UI.wrongShow)}</span> ${esc(correctText(item))}`;
+  }
+  function updateScore() {
+    const items = closedItems();
+    const done = items.filter(i => st(i.id).first);
+    const ok = done.filter(i => st(i.id).first.ok);
+    document.getElementById('score').textContent = `${UI.score}: ${ok.length}/${items.length}`;
+    const pct = items.length ? Math.round(100 * done.length / items.length) : 0;
+    document.getElementById('progress').style.width = pct + '%';
+    document.getElementById('progress-label').textContent = `${done.length}/${items.length}`;
+  }
+
+  // ---------- export for the tutor ----------
+  function report() {
+    const items = closedItems();
+    const ok = items.filter(i => st(i.id).first && st(i.id).first.ok);
+    const lines = [`#PRACTICE-RESULT ${DATA.title || ''}${DATA.subtitle ? ' — ' + DATA.subtitle : ''}`,
+                   `First try: ${ok.length}/${items.length}`];
+    const wrong = items.filter(i => st(i.id).first && !st(i.id).first.ok);
+    if (wrong.length) {
+      lines.push('', 'Mistakes (first try → correct):');
+      wrong.forEach(i => lines.push(`- ${i.id}: ${answerText(i, st(i.id).first.value)} → ${correctText(i)}`));
+    }
+    const skipped = items.filter(i => !st(i.id).first);
+    if (skipped.length) lines.push('', 'Not done: ' + skipped.map(i => i.id).join(', '));
+    const open = DATA.sections.flatMap(s => s.items).filter(i => i.type === 'open');
+    if (open.length) {
+      lines.push('', 'Open answers (please check):');
+      open.forEach(i => lines.push(`- ${i.id} (${plain(i.prompt)}): ${(st(i.id).value || '—').trim()}`));
+    }
+    return lines.join('\n');
+  }
+  document.getElementById('copy').addEventListener('click', async () => {
+    const text = report();
+    const btn = document.getElementById('copy');
+    try {
+      await navigator.clipboard.writeText(text);
+      btn.textContent = '✓ ' + UI.copied;
+      setTimeout(() => btn.textContent = UI.copy, 2500);
+    } catch (e) {
+      document.getElementById('fallback').style.display = 'block';
+      document.getElementById('fallback-msg').textContent = UI.copyFallback;
+      const ta = document.getElementById('fallback-text');
+      ta.value = text; ta.focus(); ta.select();
+      ta.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+  document.getElementById('check-all').addEventListener('click', () => {
+    document.querySelectorAll('.item').forEach(box => {
+      const item = DATA.sections.flatMap(s => s.items).find(i => i.id === box.dataset.id);
+      if (item.type !== 'open') check(box, item);
+    });
+  });
+  document.getElementById('reset').addEventListener('click', () => {
+    state = {}; save(); location.reload();
+  });
+
+  updateScore();
+})();
+</script>
+</body>
+</html>

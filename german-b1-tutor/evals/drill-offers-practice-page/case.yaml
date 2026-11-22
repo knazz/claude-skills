@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: drill-offers-practice-page
+expected_outcome: |
+  Replies in Ukrainian. Because the status says the learner prefers practice pages, builds a practice page from
+  assets/practice-app.html with 15–25 mixed tasks that include the two due error-log topics and the current week's
+  topic. Only the JSON block is changed, it parses, every gap item has one answer list per blank, accepted answers are
+  correct German (with valid variants), and UI labels are in Ukrainian.
