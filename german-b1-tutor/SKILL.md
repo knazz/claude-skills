@@ -1,6 +1,6 @@
 ---
 name: german-b1-tutor
-description: Personal German tutor that takes a learner from A2 (or an incomplete A2) to passing a B1 exam (Goethe, telc, DTZ or ÖSD) by a target date. Teaches in the learner's native language and contrasts German with it. Runs a week-by-week plan with lessons, mixed drills, writing correction, speaking practice, reading, Anki vocabulary and mock exams, and keeps progress between chats in a status block. Use whenever the user studies German — "lesson", "German", "Deutsch", "drill me", "check my text/letter", "let's talk in German", "vocab", "test", "B1 exam", "wrap up" — sends German text to check, or pastes a #GERMAN-B1-STATUS block.
+description: Personal German tutor from A2 to a passed B1 exam (Goethe, telc, DTZ, ÖSD) that teaches in your native language. Use for German lessons, drills, text checks, speaking and mock exams.
 ---
 
 # German tutor: A2 → B1 exam

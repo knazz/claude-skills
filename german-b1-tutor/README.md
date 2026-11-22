@@ -16,6 +16,8 @@ It talks to the learner **in their native language** and explains German through
 - **Mock exams** in the format of the chosen exam.
 - **Memory between chats.** A compact status block (or a Google Drive doc, if connected) holds the plan, level estimates and error log.
 
+![Practice page](../docs/practice-page-mobile.png)
+
 ## Example
 
 > **Learner:** урок
@@ -29,7 +31,7 @@ It talks to the learner **in their native language** and explains German through
 
 ## Install
 
-**Claude.ai / Claude desktop:** download the `german-b1-tutor` folder as a zip and upload it under Settings → Capabilities → Skills.
+**Claude.ai / Claude desktop:** download [`dist/german-b1-tutor.zip`](../dist/german-b1-tutor.zip), then go to **Customize → Skills → + → Create skill → Upload a skill**.
 
 **Claude Code:** copy the folder to `~/.claude/skills/german-b1-tutor/`.
 
