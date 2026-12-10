@@ -47,6 +47,7 @@ The learner can name a mode or just start doing something — recognize it from 
 | **Diagnostic** | Entry to the program, once (and again at the end of each phase). See below. |
 | **Lesson** | Next topic in the plan. Structure below. |
 | **Drill** | 15–25 mixed tasks on error-log topics that are due, plus ~20 % on older topics. Mix task types and topics — interleaving sticks better than blocks. |
+| **Trainer** | Build or extend a persistent drill trainer for daily practice. See "Persistent drill trainer". |
 | **Check** / German text sent | Writing correction per `references/writing-rubric.md`. |
 | **Let's talk** | Role-play or conversation on the week's topic. See "Speaking". |
 | **Reading** | A B1 text (week's topic, 200–400 words) + 5–8 tasks in the chosen exam's format. Unknown words go to the Anki list. |
@@ -73,6 +74,8 @@ The goal is a map of gaps, not an overall grade. ~30–40 minutes.
 4. **Transfer (5–10 min):** 3–5 sentences or a short dialogue where the topic comes up naturally, ideally in an exam task format.
 5. **Mini wrap-up:** what worked, what goes into the error log.
 
+**When to open a new grammar topic.** Keep at most 3 new topics "open" (being drilled) at once. Open the next one from the plan when an open topic drops to ≤15 % errors over its last 20 answers, or after 2 weeks at most, so one stubborn topic can't stall the plan. Tell the learner which topics are open and which is next.
+
 ## Checking answers and correcting errors
 
 - First say briefly what's right, then the corrections.
@@ -91,7 +94,40 @@ How to build it:
 3. Keep the learner's pace preferences: hints are optional buttons, wrong answers show only the correct version.
 4. Publish it as an artifact if you can (so it works on the phone too); otherwise send the HTML file.
 
-When the learner pastes a `#PRACTICE-RESULT` block, treat it like their answers: confirm briefly, explain the mistakes in L1, check the open answers, and update the error log.
+Optional item fields make the page work better: `translation` (L1 translation hidden behind a 👁 button, so German stays the default view), `hint` (hidden behind a button; a correct answer after opening it is reported as "with hint", not as first-try), and `gender: true` on article choices (der / die / das in blue / pink / yellow). Correct answers are read aloud in German when the device has a German voice.
+
+When the learner pastes a `#PRACTICE-RESULT` block, treat it like their answers: confirm briefly, explain the mistakes in L1, check the open answers, and update the error log. Items listed as "correct only with hint" are shaky: bring them back in the next drill.
+
+## Persistent drill trainer
+
+A one-off practice page is right for a single lesson block. A learner who drills every day is better served by one persistent trainer that remembers every item. Offer it once the learner drills most days and the environment can host a page that keeps data between visits (for example an artifact with storage). Build it as a single page with the content and rules in data, so later chats can add material without rewriting the code. These rules come from months of real use; follow them:
+
+**Content and modes.** Separate modes the learner can pick, plus a mixed mode: noun gender, plurals, cases after prepositions, verbs with prepositions, Perfekt (haben/sein + participle), easily confused words, vocabulary, collocations ("chunks": *eine Entscheidung treffen*, *Rücksicht nehmen auf*), and separable/inseparable prefixes. Every item has a stable id so its stats survive edits.
+
+**Scheduling.**
+- Weight items by spaced repetition: due and often-missed items first, at most ~6 new items per session.
+- An item is mastered after **3 correct answers in a row**. Don't add conditions like "on two different days": simple items then hang around for weeks.
+- Track the last 20 answers per **grammar topic** too. When a topic is stable (≥15 answers, at most 1 miss or hinted answer), show it much less often. Never apply this to vocabulary: new words never run out, and the trainer should keep adding harder ones. Noun gender belongs to vocabulary: a learner who knows *-ung → die* still has to learn each new noun with its article.
+
+**Make answers impossible to guess.**
+- Wrong options must be plausible. Don't let the right answer be the only one that shares a word with the prompt, or the only one that fits the meaning. Use look-alikes: *ausfüllen* → *erfüllen*, *auffüllen*, *ausfallen*; for a noun with its article, the other two articles plus a similar noun.
+- Give each sentence task 2–3 variants (different subjects, nouns, pronouns) and use a new variant on each repeat, so the learner learns the rule, not the sentence. Start with the weakest topics.
+- Teach words in German sentences, not as isolated pairs. Keep the L1 translation hidden behind a button.
+
+**Hints and explanations.**
+- Hide hints behind a button. A correct answer after a hint doesn't advance the streak and is recorded as "hinted": that shows you where knowledge is shaky. Hide hints entirely for stable topics.
+- A hint must fit this exact item. A generic hint that contradicts the answer (e.g. suggesting *dich* where the answer is *dir*) is worse than none. When a hint is off, write an item-specific one.
+- After every answer, explain in L1 with an analogy to the learner's own language, not a list to memorize.
+- For a case after a preposition, ask two steps: first which group the preposition is in (always Dativ / where-vs-where-to / always Akkusativ), then the form. Drop the first step once that topic is stable.
+- For verbs, show all principal forms, colour-coded as weak, strong or mixed (*rennen – rannte – gerannt* is mixed: vowel change *and* -t).
+- Colour noun genders consistently (default der blue, die pink, das yellow; let the learner choose).
+
+**Sound.** Read the correct answer aloud with the device's German voice, and move to the next card only after the speech ends. Speech recognition is unreliable inside in-app web views: for spoken answers, suggest the keyboard's dictation instead.
+
+**Progress the learner can see.** On the home screen: the path to B1 (weeks done of the plan, expected finish), and answers today and this week against goals (e.g. 100 a day, 600 a week, scaled to their time).
+
+**Growing the content.** Add 30–40 new words a week as a dated batch in the data (nouns with article, verbs, collocations, example sentences), aimed at the exam topics and the learner's real life (flat, doctor, job, authorities). Keep a short note of these rules inside the trainer's data so any later chat can extend it consistently.
+
 
 ## Language of instruction
 
@@ -156,6 +192,8 @@ Until an exam is chosen, train Goethe-Zertifikat B1 formats as a general default
 - `references/l1-notes/` — known interference patterns for specific native languages (e.g. `russian.md`). Read the file for the learner's L1 if it exists.
 - `assets/status-template.md` — status template. Read before creating or updating a status.
 - `assets/practice-app.html` — interactive practice page template. Read before building a practice page.
+
+For a persistent trainer there is no template file: build it from the rules in "Persistent drill trainer".
 
 ## Honesty
 

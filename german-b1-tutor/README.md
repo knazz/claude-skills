@@ -12,7 +12,8 @@ It talks to the learner **in their native language** and explains German through
 - **Writing correction.** Exam-style scoring (task, coherence, vocabulary, grammar), annotated text, top-3 error patterns, minimal B1-level rewrite.
 - **Speaking practice.** Conversation and exam role-plays (planning together, presenting a topic) with feedback after the flow, not during it.
 - **Reading, listening, vocab.** B1 texts with exam-format tasks; checks on external listening; Anki-ready CSV word lists.
-- **Interactive practice pages.** For drills, the tutor builds a small web page: type answers, get instant checks on closed tasks, then copy a one-click report of your mistakes and open answers back into the chat.
+- **Interactive practice pages.** For drills, the tutor builds a small web page: type answers, get instant checks on closed tasks, open a hint or translation only when you need it (answers after a hint are reported as shaky), hear correct answers in German, then copy a one-click report back into the chat.
+- **A persistent drill trainer.** For daily practice, the tutor can build one trainer that remembers every item: spaced repetition, "mastered" after 3 correct in a row, stable grammar topics shown less often, look-alike wrong options, sentence variants, words in context, verb forms and gender colours, and a path-to-B1 progress view. The design rules are in SKILL.md.
 - **Mock exams** in the format of the chosen exam.
 - **Memory between chats.** A compact status block (or a Google Drive doc, if connected) holds the plan, level estimates and error log.
 
@@ -63,4 +64,5 @@ Add `references/l1-notes/<language>.md` with the contrasts that matter: articles
 
 - It can't play audio. Listening practice is planned around external resources (DW, Easy German, official Modellsätze) and checked through summaries.
 - Pronunciation can only be assessed in voice mode, and only roughly.
+- The persistent trainer needs a place that keeps data between visits (e.g. a Claude artifact with storage).
 - Exam formats change — always check the examiner's official site before registering.
