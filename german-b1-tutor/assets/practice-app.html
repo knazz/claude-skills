@@ -10,6 +10,7 @@
   Schema (see SKILL.md, "Interactive practice"):
   {
     "title": "...", "subtitle": "...", "lang": "ru",          // lang = learner's L1 (BCP-47), used for UI direction only
+    "tts": true,                                              // optional: read correct answers aloud (de-DE), default true
     "ui": { "check": "...", "hint": "...", "copy": "...", ... }, // UI labels in the learner's L1 (optional, English fallback)
     "sections": [ { "title": "...", "instructions": "...", "items": [ ITEM, ... ] } ]
   }
@@ -21,12 +22,17 @@
     { "id": "w3", "type": "choice",    "prompt": "...", "options": ["a","b","c"], "answer": 1 }
     { "id": "w4", "type": "open",      "prompt": "...", "model": "optional model answer shown on request" }
         not auto-checked: collected for the tutor
+  Optional on any item:
+    "translation": "..."  L1 translation of the prompt, hidden behind a button (German stays the default view)
+    "hint": "..."         hidden behind a button; a correct answer after opening it counts as "with hint", not first-try
+    "gender": true        (choice items) colour options that are or start with der / die / das
 -->
 <script type="application/json" id="exercise-data">
 {
   "title": "Verben mit Präpositionen",
   "subtitle": "Woche 10 · Aufwärmen + Block 1",
   "lang": "ru",
+  "tts": true,
   "ui": {
     "check": "Проверить",
     "hint": "Подсказка",
@@ -39,7 +45,11 @@
     "score": "С первой попытки",
     "openTag": "проверит репетитор",
     "reset": "Начать заново",
-    "checkAll": "Проверить всё"
+    "checkAll": "Проверить всё",
+    "translation": "Перевод",
+    "listen": "Послушать",
+    "withHint": "Верно, с подсказкой",
+    "hinted": "С подсказкой"
   },
   "sections": [
     {
@@ -60,7 +70,8 @@
         { "id": "B2", "type": "gap", "prompt": "In der Pause haben wir lange ___ ___ Gehalt gesprochen.", "answers": [["über"], ["das"]], "hint": "sprechen über + Akk, das Gehalt" },
         { "id": "B3", "type": "gap", "prompt": "Ihr bewerbt euch ___ ___ Stelle bei der Post.", "answers": [["um", "auf"], ["die"]], "hint": "sich bewerben um / auf + Akk" },
         { "id": "B4", "type": "gap", "prompt": "Der Kunde beschwert sich ___ ___ späte Lieferung.", "answers": [["über"], ["die"]], "hint": "sich beschweren über + Akk" },
-        { "id": "B5", "type": "choice", "prompt": "Ich freue mich schon ___ den Urlaub im Juli.", "options": ["über", "auf", "für"], "answer": 1, "hint": "Urlaub ещё впереди" }
+        { "id": "B5", "type": "choice", "prompt": "Ich freue mich schon ___ den Urlaub im Juli.", "options": ["über", "auf", "für"], "answer": 1, "hint": "Urlaub ещё впереди", "translation": "Я уже радуюсь отпуску в июле." },
+        { "id": "B6", "type": "choice", "gender": true, "prompt": "___ Lieferung kommt morgen.", "options": ["der", "die", "das"], "answer": 1, "hint": "-ung → всегда die", "translation": "Доставка придёт завтра." }
       ]
     },
     {
@@ -138,6 +149,13 @@
   #fallback { display:none; margin-top:24px; }
   #fallback textarea { min-height:12em; font-family: ui-monospace, Menlo, monospace; font-size:.85rem; }
   strong { font-weight:650; }
+  :root { --der:#1586d0; --die:#d93a87; --das:#b88a00; }
+  @media (prefers-color-scheme: dark) { :root { --der:#5cc3ff; --die:#ff7eb9; --das:#ffd23f; } }
+  .options button.g-der { color:var(--der); border-color:var(--der); }
+  .options button.g-die { color:var(--die); border-color:var(--die); }
+  .options button.g-das { color:var(--das); border-color:var(--das); }
+  .feedback .with-hint { color:var(--accent); font-weight:600; }
+  .tr { color:var(--muted); font-size:.9rem; margin-top:6px; font-style:italic; }
 </style>
 </head>
 <body>
@@ -165,7 +183,8 @@
     check: 'Check', hint: 'Hint', showModel: 'Show model answer', correct: 'Correct',
     wrongShow: 'Correct answer:', copy: 'Copy for tutor', copied: 'Copied — paste it into the chat',
     copyFallback: 'Automatic copy failed. Select the text below and copy it:',
-    score: 'First try', openTag: 'tutor will check', reset: 'Start over', checkAll: 'Check all'
+    score: 'First try', openTag: 'tutor will check', reset: 'Start over', checkAll: 'Check all',
+    translation: 'Translation', listen: 'Listen', withHint: 'Correct, with a hint', hinted: 'With hint'
   }, DATA.ui || {});
   const KEY = 'gb1-practice:' + (DATA.title || '') + ':' + (DATA.subtitle || '');
 
@@ -173,7 +192,26 @@
   let state = {};
   try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { state = {}; }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
-  const st = id => (state[id] = state[id] || { value: null, checked: false, ok: null, first: null });
+  const st = id => (state[id] = state[id] || { value: null, checked: false, ok: null, first: null, hinted: false });
+
+  // ---------- speech (German voice, optional) ----------
+  const TTS = DATA.tts !== false && 'speechSynthesis' in window;
+  let voice = null;
+  const pickVoice = () => {
+    const vs = speechSynthesis.getVoices();
+    voice = vs.find(v => /^de[-_]DE/i.test(v.lang)) || vs.find(v => /^de/i.test(v.lang)) || null;
+  };
+  if (TTS) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+  const speak = text => {
+    if (!TTS || !text) return;
+    try {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'de-DE'; if (voice) u.voice = voice; u.rate = 0.9;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  };
+  const genderClass = o => { const m = /^(der|die|das)\b/i.exec(String(o).trim()); return m ? 'g-' + m[1].toLowerCase() : ''; };
 
   // ---------- helpers ----------
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -226,14 +264,17 @@
     if (item.type === 'transform') extra = `<input type="text" class="line" autocomplete="off" spellcheck="false">`;
     if (item.type === 'open') extra = `<textarea></textarea>`;
     if (item.type === 'choice') extra = `<div class="options">${item.options.map((o, i) =>
-      `<button type="button" data-opt="${i}">${esc(o)}</button>`).join('')}</div>`;
+      `<button type="button" data-opt="${i}"${item.gender && genderClass(o) ? ` class="${genderClass(o)}"` : ''}>${esc(o)}</button>`).join('')}</div>`;
 
     box.innerHTML = `<div class="row"><span class="num">${esc(item.id)}</span><div class="prompt">${body}${extra}
       <div class="actions">
         ${item.type !== 'open' ? `<button type="button" class="btn act-check">${esc(UI.check)}</button>` : ''}
         ${item.hint ? `<button type="button" class="btn ghost act-hint">${esc(UI.hint)}</button>` : ''}
         ${item.type === 'open' && item.model ? `<button type="button" class="btn ghost act-model">${esc(UI.showModel)}</button>` : ''}
+        ${item.translation ? `<button type="button" class="btn ghost act-tr">👁 ${esc(UI.translation)}</button>` : ''}
+        ${TTS && item.type !== 'open' ? `<button type="button" class="btn ghost act-say" hidden>🔊 ${esc(UI.listen)}</button>` : ''}
       </div>
+      <div class="tr" hidden></div>
       <div class="hint" hidden></div>
       <div class="feedback"></div></div></div>`;
 
@@ -252,7 +293,13 @@
     const c = box.querySelector('.act-check'); if (c) c.addEventListener('click', () => check(box, item));
     const h = box.querySelector('.act-hint'); if (h) h.addEventListener('click', () => {
       const el = box.querySelector('.hint'); el.textContent = item.hint; el.hidden = false;
+      if (s.first === null) { s.hinted = true; save(); }
     });
+    if (s.hinted && item.hint) { const el = box.querySelector('.hint'); el.textContent = item.hint; el.hidden = false; }
+    const t = box.querySelector('.act-tr'); if (t) t.addEventListener('click', () => {
+      const el = box.querySelector('.tr'); el.textContent = item.translation; el.hidden = !el.hidden;
+    });
+    const say = box.querySelector('.act-say'); if (say) say.addEventListener('click', () => speak(correctText(item)));
     const m = box.querySelector('.act-model'); if (m) m.addEventListener('click', () => {
       const el = box.querySelector('.hint'); el.innerHTML = md(item.model); el.hidden = false;
     });
@@ -288,26 +335,36 @@
     if (item.type === 'choice') return v == null ? '—' : item.options[v];
     return v || '—';
   }
-  function check(box, item) {
+  function check(box, item, silent) {
     const s = st(item.id);
     const v = getValue(box, item);
     if (v == null || (Array.isArray(v) ? v.every(x => !x.trim()) : !String(v).trim())) return;
     s.value = v; s.ok = isCorrect(item, v); s.checked = true;
-    if (s.first === null) s.first = { ok: s.ok, value: v };
+    const fresh = s.first === null;
+    if (fresh) s.first = { ok: s.ok, value: v, hinted: !!s.hinted };
     save(); showResult(box, item, s.ok); updateScore();
+    if (s.ok && !silent) speak(correctText(item));
   }
   function showResult(box, item, ok) {
     box.classList.toggle('ok', ok === true);
     box.classList.toggle('bad', ok === false);
     const fb = box.querySelector('.feedback');
-    fb.innerHTML = ok ? `<span class="good">✓ ${esc(UI.correct)}</span>`
+    const s = st(item.id);
+    const hintedOk = ok && s.first && s.first.ok && s.first.hinted;
+    fb.innerHTML = ok ? (hintedOk ? `<span class="with-hint">✓ ${esc(UI.withHint)}</span>` : `<span class="good">✓ ${esc(UI.correct)}</span>`)
                       : `<span class="fix">${esc(UI.wrongShow)}</span> ${esc(correctText(item))}`;
+    const say = box.querySelector('.act-say'); if (say) say.hidden = ok !== false;
   }
+  // first try counts only when correct without opening the hint
+  const cleanFirst = i => st(i.id).first && st(i.id).first.ok && !st(i.id).first.hinted;
+  const hintedFirst = i => st(i.id).first && st(i.id).first.ok && st(i.id).first.hinted;
   function updateScore() {
     const items = closedItems();
     const done = items.filter(i => st(i.id).first);
-    const ok = done.filter(i => st(i.id).first.ok);
-    document.getElementById('score').textContent = `${UI.score}: ${ok.length}/${items.length}`;
+    const ok = items.filter(cleanFirst);
+    const hinted = items.filter(hintedFirst);
+    document.getElementById('score').textContent = `${UI.score}: ${ok.length}/${items.length}` +
+      (hinted.length ? ` · ${UI.hinted}: ${hinted.length}` : '');
     const pct = items.length ? Math.round(100 * done.length / items.length) : 0;
     document.getElementById('progress').style.width = pct + '%';
     document.getElementById('progress-label').textContent = `${done.length}/${items.length}`;
@@ -316,9 +373,11 @@
   // ---------- export for the tutor ----------
   function report() {
     const items = closedItems();
-    const ok = items.filter(i => st(i.id).first && st(i.id).first.ok);
+    const ok = items.filter(cleanFirst);
+    const hinted = items.filter(hintedFirst);
     const lines = [`#PRACTICE-RESULT ${DATA.title || ''}${DATA.subtitle ? ' — ' + DATA.subtitle : ''}`,
-                   `First try: ${ok.length}/${items.length}`];
+                   `First try (no hint): ${ok.length}/${items.length}`];
+    if (hinted.length) lines.push(`Correct only with hint (shaky): ${hinted.map(i => i.id).join(', ')}`);
     const wrong = items.filter(i => st(i.id).first && !st(i.id).first.ok);
     if (wrong.length) {
       lines.push('', 'Mistakes (first try → correct):');
@@ -351,7 +410,7 @@
   document.getElementById('check-all').addEventListener('click', () => {
     document.querySelectorAll('.item').forEach(box => {
       const item = DATA.sections.flatMap(s => s.items).find(i => i.id === box.dataset.id);
-      if (item.type !== 'open') check(box, item);
+      if (item.type !== 'open') check(box, item, true);
     });
   });
   document.getElementById('reset').addEventListener('click', () => {

@@ -26,7 +26,8 @@ Most German apps teach everyone the same way. This tutor builds a plan around yo
 | 🧠 **Teaches in your language** | Explanations and feedback in your native language, with built-in notes for Russian and Spanish speakers (more welcome). |
 | 🔁 **Learns from your mistakes** | An error log with spaced review: 1 → 3 → 7 → 14 days, until the error disappears. |
 | ✍️ **Checks your writing like an examiner** | Score against the 60 % pass mark, annotated text, error codes, your top-3 patterns and a minimal B1 rewrite. |
-| 📱 **Interactive practice pages** | For drills it builds a small web app: type answers, get instant checks, then send a one-click report back to the tutor. |
+| 📱 **Interactive practice pages** | For drills it builds a small web app: type answers, get instant checks, hidden hints and translations, German audio, then send a one-click report back to the tutor. |
+| 🏋️ **A daily drill trainer** | For learners who drill every day, it builds a persistent trainer: spaced repetition, look-alike wrong answers, sentence variants, words in context, and progress toward B1. |
 | 🗣️ **Speaking, reading, listening, Anki** | Exam role-plays, B1 reading texts, check-ins on external listening, and Anki-ready word lists. |
 | 💾 **Remembers progress between chats** | A compact status block, or a Google Drive doc if you have it connected. |
 
